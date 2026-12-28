@@ -34,8 +34,6 @@ jobs:
           sed -i 's/applicationId = "com.televault.televault"/applicationId = "com.televault.android"/g' android/app/build.gradle* || true
           sed -i 's/applicationId "com.televault.televault"/applicationId "com.televault.android"/g' android/app/build.gradle* || true
           sed -i 's/android:label="televault"/android:label="TeleVault"/g' android/app/src/main/AndroidManifest.xml || true
-          sed -i 's/namespace = "com.televault.televault"/namespace = "com.televault.android"/g' android/app/build.gradle* || true
-          sed -i 's/namespace "com.televault.televault"/namespace "com.televault.android"/g' android/app/build.gradle* || true
 
       - name: Set Android Launcher Logo
         run: |
