@@ -2,22 +2,17 @@ import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+  final VoidCallback? onOpenLogin;
+
+  const HomeScreen({super.key, this.onOpenLogin});
 
   @override
   Widget build(BuildContext context) {
     final folders = [
-      _FolderItem('Photos', '1,248 files', Icons.photo_library_rounded, AppTheme.primary),
-      _FolderItem('Videos', '142 files', Icons.video_library_rounded, AppTheme.purple),
-      _FolderItem('Documents', '84 files', Icons.description_rounded, AppTheme.accent),
-      _FolderItem('Backups', '19 files', Icons.backup_rounded, AppTheme.success),
-    ];
-
-    final recentFiles = [
-      _RecentFile('vacation_4k.mp4', '1.4 GB • Video', Icons.movie_rounded, AppTheme.purple),
-      _RecentFile('project_backup.zip', '320 MB • Archive', Icons.folder_zip_rounded, AppTheme.warning),
-      _RecentFile('notes_2026.pdf', '4.2 MB • PDF', Icons.picture_as_pdf_rounded, AppTheme.accent),
-      _RecentFile('IMG_2048.jpg', '3.8 MB • Photo', Icons.image_rounded, AppTheme.primary),
+      ('Photos', Icons.photo_library_rounded, AppTheme.primary),
+      ('Videos', Icons.video_library_rounded, AppTheme.purple),
+      ('Documents', Icons.description_rounded, AppTheme.accent),
+      ('Backups', Icons.backup_rounded, AppTheme.success),
     ];
 
     return SafeArea(
@@ -29,11 +24,11 @@ class HomeScreen extends StatelessWidget {
             Row(
               children: [
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(12),
                   child: Image.asset(
                     'assets/icon/app_icon.jpg',
-                    width: 42,
-                    height: 42,
+                    width: 40,
+                    height: 40,
                     fit: BoxFit.cover,
                   ),
                 ),
@@ -42,33 +37,34 @@ class HomeScreen extends StatelessWidget {
                   child: Text(
                     'TeleVault',
                     style: TextStyle(
-                      fontSize: 24,
+                      fontSize: 22,
                       fontWeight: FontWeight.w800,
                       color: AppTheme.textPrimary,
-                      letterSpacing: -0.5,
+                      letterSpacing: -0.4,
                     ),
                   ),
                 ),
-                CircleAvatar(
-                  backgroundColor: AppTheme.surfaceLight,
-                  child: const Icon(Icons.person_rounded, color: AppTheme.accent),
+                IconButton(
+                  tooltip: 'Account',
+                  onPressed: onOpenLogin,
+                  icon: const Icon(Icons.person_outline_rounded, color: AppTheme.textPrimary),
                 ),
               ],
             ),
-            const SizedBox(height: 18),
+            const SizedBox(height: 16),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
               decoration: BoxDecoration(
                 color: AppTheme.surface,
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: Colors.white.withOpacity(0.06)),
+                border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
               ),
               child: const Row(
                 children: [
-                  Icon(Icons.search_rounded, color: AppTheme.textSecondary),
+                  Icon(Icons.search_rounded, color: AppTheme.textSecondary, size: 20),
                   SizedBox(width: 10),
                   Text(
-                    'Search files, folders, backups...',
+                    'Search your files...',
                     style: TextStyle(color: AppTheme.textSecondary, fontSize: 15),
                   ),
                 ],
@@ -77,64 +73,41 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: 18),
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.all(18),
+              padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    AppTheme.primary.withOpacity(0.28),
-                    AppTheme.accent.withOpacity(0.16),
-                  ],
-                ),
-                borderRadius: BorderRadius.circular(22),
-                border: Border.all(color: AppTheme.accent.withOpacity(0.35)),
+                color: AppTheme.surface,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: Colors.white.withValues(alpha: 0.07)),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
+                  const Row(
                     children: [
-                      const Icon(Icons.verified_user_rounded, color: AppTheme.accent, size: 20),
-                      const SizedBox(width: 8),
-                      const Text(
-                        'Private Cloud Active',
+                      Icon(Icons.cloud_queue_rounded, color: AppTheme.accent, size: 20),
+                      SizedBox(width: 8),
+                      Text(
+                        'Private Channel Storage',
                         style: TextStyle(
                           color: AppTheme.textPrimary,
-                          fontSize: 16,
+                          fontSize: 15,
                           fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      const Spacer(),
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                        decoration: BoxDecoration(
-                          color: AppTheme.success.withOpacity(0.2),
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: const Text(
-                          'Unlimited',
-                          style: TextStyle(
-                            color: AppTheme.success,
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                          ),
                         ),
                       ),
                     ],
                   ),
                   const SizedBox(height: 6),
                   const Text(
-                    'Connected to Private Channel • MTProto Ready',
-                    style: TextStyle(color: AppTheme.textSecondary, fontSize: 13),
+                    'No files uploaded yet. Connect your Telegram account in Settings to start backing up.',
+                    style: TextStyle(color: AppTheme.textSecondary, fontSize: 13, height: 1.4),
                   ),
                   const SizedBox(height: 14),
                   const Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      _StatChip(label: 'Videos', value: '142'),
-                      _StatChip(label: 'Photos', value: '1.2K'),
-                      _StatChip(label: 'Docs', value: '84'),
+                      _StatChip(label: 'Videos', value: '0'),
+                      _StatChip(label: 'Photos', value: '0'),
+                      _StatChip(label: 'Docs', value: '0'),
                     ],
                   ),
                 ],
@@ -145,7 +118,7 @@ class HomeScreen extends StatelessWidget {
               'Folders',
               style: TextStyle(
                 color: AppTheme.textPrimary,
-                fontSize: 18,
+                fontSize: 17,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -158,7 +131,7 @@ class HomeScreen extends StatelessWidget {
                 crossAxisCount: 2,
                 crossAxisSpacing: 12,
                 mainAxisSpacing: 12,
-                childAspectRatio: 1.45,
+                childAspectRatio: 1.5,
               ),
               itemBuilder: (context, index) {
                 final f = folders[index];
@@ -167,7 +140,7 @@ class HomeScreen extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: AppTheme.surface,
                     borderRadius: BorderRadius.circular(18),
-                    border: Border.all(color: Colors.white.withOpacity(0.06)),
+                    border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -176,28 +149,25 @@ class HomeScreen extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
-                          color: f.color.withOpacity(0.18),
+                          color: f.$3.withValues(alpha: 0.16),
                           borderRadius: BorderRadius.circular(12),
                         ),
-                        child: Icon(f.icon, color: f.color, size: 22),
+                        child: Icon(f.$2, color: f.$3, size: 22),
                       ),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            f.name,
+                            f.$1,
                             style: const TextStyle(
                               color: AppTheme.textPrimary,
                               fontSize: 15,
                               fontWeight: FontWeight.w700,
                             ),
                           ),
-                          Text(
-                            f.count,
-                            style: const TextStyle(
-                              color: AppTheme.textSecondary,
-                              fontSize: 12,
-                            ),
+                          const Text(
+                            'Empty',
+                            style: TextStyle(color: AppTheme.textSecondary, fontSize: 12),
                           ),
                         ],
                       ),
@@ -206,62 +176,39 @@ class HomeScreen extends StatelessWidget {
                 );
               },
             ),
-            const SizedBox(height: 22),
+            const SizedBox(height: 24),
             const Text(
               'Recent Files',
               style: TextStyle(
                 color: AppTheme.textPrimary,
-                fontSize: 18,
+                fontSize: 17,
                 fontWeight: FontWeight.w700,
               ),
             ),
-            const SizedBox(height: 10),
-            ...recentFiles.map(
-              (file) => Container(
-                margin: const EdgeInsets.only(bottom: 10),
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: AppTheme.surface,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: Colors.white.withOpacity(0.05)),
-                ),
-                child: Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                        color: file.color.withOpacity(0.18),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Icon(file.icon, color: file.color, size: 22),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            file.name,
-                            style: const TextStyle(
-                              color: AppTheme.textPrimary,
-                              fontSize: 15,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            file.subtitle,
-                            style: const TextStyle(
-                              color: AppTheme.textSecondary,
-                              fontSize: 12,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const Icon(Icons.more_vert_rounded, color: AppTheme.textSecondary),
-                  ],
-                ),
+            const SizedBox(height: 12),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(vertical: 30, horizontal: 16),
+              decoration: BoxDecoration(
+                color: AppTheme.surface,
+                borderRadius: BorderRadius.circular(18),
+                border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
+              ),
+              child: const Column(
+                children: [
+                  Icon(Icons.inbox_rounded, color: AppTheme.textSecondary, size: 36),
+                  SizedBox(height: 10),
+                  Text(
+                    'No recent files',
+                    style: TextStyle(color: AppTheme.textPrimary, fontWeight: FontWeight.w600),
+                  ),
+                  SizedBox(height: 4),
+                  Text(
+                    'Tap + to upload photos, videos, or documents.',
+                    style: TextStyle(color: AppTheme.textSecondary, fontSize: 13),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
               ),
             ),
           ],
@@ -292,30 +239,9 @@ class _StatChip extends StatelessWidget {
         ),
         Text(
           label,
-          style: const TextStyle(
-            color: AppTheme.textSecondary,
-            fontSize: 12,
-          ),
+          style: const TextStyle(color: AppTheme.textSecondary, fontSize: 12),
         ),
       ],
     );
   }
-}
-
-class _FolderItem {
-  final String name;
-  final String count;
-  final IconData icon;
-  final Color color;
-
-  _FolderItem(this.name, this.count, this.icon, this.color);
-}
-
-class _RecentFile {
-  final String name;
-  final String subtitle;
-  final IconData icon;
-  final Color color;
-
-  _RecentFile(this.name, this.subtitle, this.icon, this.color);
 }
