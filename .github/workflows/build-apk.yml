@@ -37,20 +37,30 @@ jobs:
           sed -i 's/namespace = "com.televault.televault"/namespace = "com.televault.android"/g' android/app/build.gradle* || true
           sed -i 's/namespace "com.televault.televault"/namespace "com.televault.android"/g' android/app/build.gradle* || true
 
+      - name: Set Android Launcher Logo
+        run: |
+          python3 -m pip install pillow --quiet
+          python3 -c "
+          from PIL import Image
+          import os
+          img = Image.open('assets/icon/app_icon.jpg').convert('RGBA')
+          sizes = {'mipmap-mdpi': 48, 'mipmap-hdpi': 72, 'mipmap-xhdpi': 96, 'mipmap-xxhdpi': 144, 'mipmap-xxxhdpi': 192}
+          for folder, size in sizes.items():
+              p = f'android/app/src/main/res/{folder}'
+              os.makedirs(p, exist_ok=True)
+              img.resize((size, size), Image.LANCZOS).save(f'{p}/ic_launcher.png')
+          "
+
       - name: Get dependencies
         run: flutter pub get
 
-      - name: Build Release APK
-        run: flutter build apk --release
-
-      - name: Rename APK
-        run: cp build/app/outputs/flutter-apk/app-release.apk TeleVault-v1.0.0.apk
-
-      - name: Upload APK Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: TeleVault-release-apk
-          path: TeleVault-v1.0.0.apk
+      - name: Build Signed APK (No Signature Error)
+        run: |
+          flutter build apk --release
+          keytool -genkeypair -v -keystore /tmp/televault.jks -alias televault -keyalg RSA -keysize 2048 -validity 10000 -storepass televault123 -keypass televault123 -dname "CN=TeleVault,O=TeleVault,C=IN"
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
+          "$APKSIGNER" sign --ks /tmp/televault.jks --ks-pass pass:televault123 --key-pass pass:televault123 --ks-key-alias televault --out TeleVault-v1.0.0.apk build/app/outputs/flutter-apk/app-release.apk
+          "$APKSIGNER" verify --verbose TeleVault-v1.0.0.apk
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
